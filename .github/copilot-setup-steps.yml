@@ -1,0 +1,46 @@
+name: copilot-setup-steps
+description: "Environment verification for TestPilot UI"
+
+steps:
+  - name: "Verify frontend test environment"
+    run: |
+      echo "=== TestPilot UI — Environment Check ==="
+      echo ""
+
+      if command -v node >/dev/null 2>&1; then
+        echo "✅ Node.js: $(node --version)"
+      else
+        echo "⚠ Node.js not found"
+      fi
+
+      if command -v npm >/dev/null 2>&1; then
+        echo "✅ npm: $(npm --version)"
+      fi
+      if command -v yarn >/dev/null 2>&1; then
+        echo "✅ yarn: $(yarn --version)"
+      fi
+      if command -v pnpm >/dev/null 2>&1; then
+        echo "✅ pnpm: $(pnpm --version)"
+      fi
+      if command -v bun >/dev/null 2>&1; then
+        echo "✅ bun: $(bun --version)"
+      fi
+
+      echo ""
+      echo "=== Project Signals ==="
+      [ -f package.json ] && echo "✅ package.json"
+      [ -f package-lock.json ] && echo "✅ npm lockfile"
+      [ -f yarn.lock ] && echo "✅ yarn lockfile"
+      [ -f pnpm-lock.yaml ] && echo "✅ pnpm lockfile"
+      [ -f tsconfig.json ] && echo "✅ tsconfig.json"
+      [ -f vite.config.ts ] || [ -f vite.config.js ] || [ -f vite.config.mts ] || [ -f vite.config.cjs ] && echo "✅ Vite config"
+      [ -f jest.config.js ] || [ -f jest.config.ts ] || [ -f jest.config.cjs ] || [ -f jest.config.mjs ] && echo "✅ Jest config"
+      [ -f vitest.config.ts ] || [ -f vitest.config.js ] || [ -f vitest.workspace.ts ] && echo "✅ Vitest config"
+      [ -f next.config.js ] || [ -f next.config.mjs ] || [ -f next.config.ts ] && echo "✅ Next.js config"
+      [ -f nuxt.config.ts ] || [ -f nuxt.config.js ] && echo "✅ Nuxt config"
+      [ -f angular.json ] && echo "✅ angular.json"
+      [ -f svelte.config.js ] || [ -f svelte.config.ts ] && echo "✅ Svelte config"
+      [ -f tailwind.config.js ] || [ -f tailwind.config.ts ] || [ -f tailwind.config.cjs ] && echo "✅ Tailwind config"
+
+      echo ""
+      echo "=== Ready for TestPilot UI ==="

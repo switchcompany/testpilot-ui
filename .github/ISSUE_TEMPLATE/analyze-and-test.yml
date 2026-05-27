@@ -1,0 +1,95 @@
+name: "🧪 TestPilot UI — Analyze & Test"
+description: "Run TestPilot UI against a frontend project to analyze architecture and generate tests"
+title: "[TestPilot UI] Analyze and test {{ project_name }}"
+labels: ["testpilot-ui", "frontend-testing"]
+
+body:
+  - type: input
+    id: project_name
+    attributes:
+      label: "Project name"
+      description: "Name of the frontend project or workspace"
+      placeholder: "customer-portal"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: "Run mode"
+      description: "Choose how TestPilot UI should scope the work"
+      options:
+        - "Full frontend run — analyze whole app and generate tests"
+        - "Specific pages/components/hooks only"
+        - "Analyze only — no test generation"
+    validations:
+      required: true
+
+  - type: textarea
+    id: targets
+    attributes:
+      label: "Target routes/components (for targeted mode)"
+      description: "List routes, file paths, components, hooks, composables, or stores. One per line."
+      placeholder: |
+        src/app/contact/page.tsx
+        src/components/forms/ContactForm.tsx
+        src/hooks/useAuth.ts
+
+  - type: dropdown
+    id: framework
+    attributes:
+      label: "Framework"
+      description: "Optional — leave as auto-detect when unsure"
+      options:
+        - "Auto-detect"
+        - "Next.js"
+        - "React SPA"
+        - "Nuxt"
+        - "Vue SPA"
+        - "Angular"
+        - "Svelte / SvelteKit"
+        - "SolidJS"
+        - "Astro"
+
+  - type: dropdown
+    id: package_manager
+    attributes:
+      label: "Package manager"
+      options:
+        - "Auto-detect"
+        - "npm"
+        - "yarn"
+        - "pnpm"
+        - "bun"
+
+  - type: input
+    id: coverage_target
+    attributes:
+      label: "Coverage target (%)"
+      description: "Target line coverage for the selected scope"
+      value: "90"
+      placeholder: "90"
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: "Special constraints or known issues"
+      description: "Share browser API gaps, failing setup files, auth notes, or areas to avoid"
+      placeholder: |
+        - Project uses App Router + next/navigation mocks
+        - Contact form posts to a mocked Brevo endpoint
+        - Prefer Vitest over Jest if both exist
+
+  - type: checkboxes
+    id: options
+    attributes:
+      label: "Options"
+      options:
+        - label: "Fix existing broken frontend tests before generating new tests"
+          required: false
+        - label: "Audit accessibility coverage and semantic queries"
+          required: false
+        - label: "Add or improve shared JSDOM/global browser mocks if needed"
+          required: false
+        - label: "Respect monorepo boundaries and only change the targeted package"
+          required: false

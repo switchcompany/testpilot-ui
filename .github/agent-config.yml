@@ -1,0 +1,10 @@
+# TestPilot UI agent configuration
+# Set the shared central hub path if you want cross-project learning sync.
+# Example: /Users/shared/testpilot-ui
+
+central_agent_path: ""
+
+# Sync behavior:
+# - Start of run: read central LEARNINGS.md when configured
+# - End of run: append new sanitized learnings back to the central hub
+# - Result: frontend testing knowledge accumulates across projects and team members
